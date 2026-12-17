@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расписание - Стади</title>
+  <link rel="stylesheet" href="css/schedule.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header_inner">
+      <a href="index.html" class="header_logo">
+        <img src="img/logostudy.jpeg" alt="Стади">
+      </a>
+
+      <nav class="header_nav">
+        <a href="schedule.html">Расписание</a>
+        <a href="student.html">Ученики</a>
+      </nav>
+
+      <button type="button" class="btn">Добавить урок</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="schedule">
+      <div class="container">
+        <h1 class="page_title">Расписание</h1>
+
+        <div class="schedule_top">
+          <div class="date_bar">
+            <button type="button" class="date_btn" aria-label="Предыдущий день">←</button>
+            <span class="date_current">29 сентября</span>
+            <button type="button" class="date_btn" aria-label="Следующий день">→</button>
+          </div>
+          <img src="img/br5.png" alt="Мозг-талисман с карандашом" class="schedule_img">
+        </div>
+
+        <h2 class="day_title">Понедельник, 29 сентября</h2>
+
+        <ul class="lessons">
+
+          <li class="lesson">
+            <div class="lesson_who">
+              <span class="lesson_check">✓</span>
+              <span class="lesson_time">14:00 - 15:00</span>
+              <span class="lesson_name">Анна Петрова</span>
+            </div>
+            <div class="lesson_topic">Алгебра 6 класс<br>Тема: Дроби</div>
+            <div class="lesson_actions">
+              <button type="button" class="status_btn" data-base="Дз" data-ok="Дз отправлено" data-no="Дз не отправлено">Дз</button>
+              <button type="button" class="status_btn" data-base="Оплата" data-ok="Оплачено" data-no="Не оплачено">Оплата</button>
+            </div>
+          </li>
+
+          <li class="lesson">
+            <div class="lesson_who">
+              <span class="lesson_check">✓</span>
+              <span class="lesson_time">15:00 - 16:00</span>
+              <span class="lesson_name">Костя Смирнов</span>
+            </div>
+            <div class="lesson_topic">Алгебра 8 класс<br>Тема: Корни</div>
+            <div class="lesson_actions">
+              <button type="button" class="status_btn" data-base="Дз" data-ok="Дз отправлено" data-no="Дз не отправлено">Дз</button>
+              <button type="button" class="status_btn" data-base="Оплата" data-ok="Оплачено" data-no="Не оплачено">Оплата</button>
+            </div>
+          </li>
+
+          <li class="lesson">
+            <div class="lesson_who">
+              <span class="lesson_check">✓</span>
+              <span class="lesson_time">16:00 - 17:00</span>
+              <span class="lesson_name">Павел Иванов</span>
+            </div>
+            <div class="lesson_topic">Алгебра 7 класс<br>Тема: Степень</div>
+            <div class="lesson_actions">
+              <button type="button" class="status_btn" data-base="Дз" data-ok="Дз отправлено" data-no="Дз не отправлено">Дз</button>
+              <button type="button" class="status_btn" data-base="Оплата" data-ok="Оплачено" data-no="Не оплачено">Оплата</button>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer_inner">
+      <div class="footer_col">
+        <p class="footer_logo">Стади</p>
+        <p class="footer_desc">Платформа для репетиторов - расписание, домашки и оплата в одном месте</p>
+        <p class="footer_copy">2026 СТАДИ. Все права защищены.</p>
+      </div>
+
+      <div class="footer_col footer_col_right">
+        <nav class="footer_nav">
+          <a href="index.html#how">Как это работает</a>
+          <a href="index.html#tariffs">Тарифы</a>
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#faq">Поддержка</a>
+        </nav>
+        <div class="footer_social">
+          <a href="#" aria-label="Instagram"><img src="img/7.svg" alt=""></a>
+          <a href="#" aria-label="Telegram"><img src="img/8.png" alt=""></a>
+          <a href="#" aria-label="VK"><img src="img/9.png" alt=""></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/status.js"></script>
+
+</body>
+</html>
