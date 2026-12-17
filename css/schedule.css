@@ -1,0 +1,399 @@
+@font-face {
+  font-family: "TT Days Sans";
+  src: url("../fonts/TTDaysSans-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TT Days Sans";
+  src: url("../fonts/TTDaysSans-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TT Days Sans";
+  src: url("../fonts/TTDaysSans-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TT Days Sans";
+  src: url("../fonts/TTDaysSans-BlackItalic.ttf") format("truetype");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "TT Days Sans";
+  src: url("../fonts/TTDaysSans-Bold.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;                     
+}
+
+body {
+  margin: 0;                                   
+  font-family: "TT Days Sans", sans-serif;     
+  font-weight: 300;                            
+  color: #6271BE;                             
+}
+
+img {
+  max-width: 100%;                             
+  height: auto;                              
+}
+
+.container {
+  width: 100%;                                 
+  max-width: 1600px;                          
+  margin-inline: auto;                         
+  padding-inline: clamp(24px, 8vw, 160px);   
+}
+
+
+@property --g1 {
+  syntax: "<color>";                          
+  inherits: false;                            
+  initial-value: #6271BE;                    
+}
+
+@property --g2 {
+  syntax: "<color>";                       
+  inherits: false;                   
+  initial-value: #5B6089;               
+}
+
+.btn {
+  --g1: #6271BE;                               
+  --g2: #5B6089;                               
+  display: inline-block;                       
+  padding: 16px 32px;                        
+  border: none;                              
+  border-radius: 999px;                  
+  background: linear-gradient(110deg, var(--g1), var(--g2)); 
+  color: #fff;                                 
+  font-family: inherit;                      
+  font-size: 16px;                       
+  font-weight: 500;                   
+  cursor: pointer;                            
+  transition: --g1 0.25s, --g2 0.25s;          /* плавная смена */
+}
+
+.btn:hover {
+  --g1: #A0A6CF;                              
+  --g2: #6F7DC2;                         
+}
+
+.btn:active {
+  --g1: #B5BBDD;                        
+  --g2: #939DD0;                     
+}
+
+.btn:focus-visible {
+  outline: 3px solid #6271BE;            
+  outline-offset: 4px;                
+}
+
+
+.header {
+  position: sticky;            
+  top: 0;                        
+  z-index: 100;                            
+  padding-block: 16px;                      
+  background: #fff;                         
+}
+
+.header_inner {
+  display: flex;                         
+  flex-wrap: wrap;                        
+  align-items: center;                      
+  justify-content: space-between;
+  gap: 16px 48px;                        
+}
+
+.header_logo img {
+  display: block;                             
+  width: 160px;                           
+  height: auto;                     
+}
+
+.header_nav {
+  display: flex;                              
+  flex-wrap: wrap;                            
+  gap: 16px 48px;                   
+}
+
+.header_nav a {
+  color: #6271BE;                   
+  text-decoration: none;                
+  transition: color 0.2s;               
+}
+
+.header_nav a:hover {
+  color: #4B5AA8;                         
+}
+
+.header_nav a:active {
+  color: #2F3A78;                        
+}
+
+.header_nav a:focus-visible {
+  outline: 2px solid #6271BE;                
+  outline-offset: 4px;                    
+  border-radius: 4px;                        
+}
+
+
+.schedule {
+  margin-top: 96px;                     
+  margin-bottom: 96px;                     
+}
+
+.page_title {
+  margin: 0 0 64px;                 
+  text-align: center;                 
+  font-size: clamp(24px, 3vw, 48px);     
+  font-weight: 900;                          
+}
+
+.schedule_top {
+  display: grid;                               /* Grid */
+  grid-template-columns: 1fr auto 1fr;  
+  align-items: center;                        
+  gap: 32px;                                
+  margin-bottom: 48px;                       
+}
+
+.date_bar {
+                               
+  grid-column: 2;       /* стрелка, дата, стрелка */
+                                  
+}
+
+.date_btn {
+  width: 48px;                                 
+  height: 48px;                             
+  border: none;                             
+  border-radius: 50%;                   
+  background: #6271BE;                      
+  color: #fff;                               
+  font-size: 24px;                          
+  cursor: pointer;                           
+  transition: background 0.2s;                
+}
+
+.date_btn:hover {
+  background: #4B5AA8;                       
+}
+
+.date_btn:active {
+  background: #2F3A78;                     
+}
+
+.date_btn:focus-visible {
+  outline: 3px solid #6271BE;                 
+  outline-offset: 4px;                    
+}
+
+.date_current {
+  font-size: clamp(18px, 2vw, 32px);        
+  font-weight: 500;                         
+}
+
+.schedule_img {
+ grid-column: 3;
+ width: 200px;
+ justify-self: end;
+}
+
+.day_title {
+  margin: 0 0 32px;                        
+  font-size: clamp(18px, 2vw, 32px);        
+  font-weight: 500;                          
+}
+
+.lessons {
+  display: grid;                               /* Grid */
+  gap: 24px;                                   /* между уроками */
+}
+
+.lesson {
+  display: grid;                             
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); /* колонки сами */
+  gap: 24px;                               
+}
+
+.lesson_who,
+.lesson_topic {
+  padding: 24px;                              
+  border: 2px solid #6271BE;                  
+  border-radius: 32px;                         
+}
+
+.lesson_who {
+  display: grid;                               
+  grid-template-columns: auto 1fr auto;        
+  align-items: center;                        
+  gap: 16px;                                  
+}
+
+.lesson_check {
+  display: grid;                               /* для центрирования */
+  place-items: center;                        
+  width: 40px;                             
+  height: 40px;                            
+  border-radius: 50%;                          
+  background: #6271BE;                        
+  color: #fff;                                
+}
+
+.lesson_name {
+  font-weight: 500;                          
+}
+
+.lesson_topic {
+  display: grid;                               /* для центрирования */
+  place-items: center;                         /* по центру */
+  text-align: center;                      
+  line-height: 1.5;                           
+}
+
+.lesson_actions {
+  display: grid;                               /* Grid */
+  grid-template-rows: 1fr 1fr;                 /* две кнопки */
+  gap: 16px;                                   
+}
+
+.status_btn {
+  padding: 16px;                               
+  border: 2px solid #6271BE;                   
+  border-radius: 24px;                         
+  background: #CCD0EE;                         
+  color: #6271BE;                              
+  font-family: inherit;                        
+  font-size: 16px;                             
+  font-weight: 300;                            
+  cursor: pointer;                            
+  transition: background 0.2s, filter 0.2s;   
+}
+
+.status_btn[data-state="ok"] {
+  background: #B5E0A0;                        
+}
+
+.status_btn[data-state="no"] {
+  background: #E8B0B0;                       
+}
+
+.status_btn:hover {
+  filter: brightness(0.95);                  
+}
+
+.status_btn:active {
+  filter: brightness(0.9);                   
+}
+
+.status_btn:focus-visible {
+  outline: 3px solid #6271BE;                 
+  outline-offset: 4px;                        
+}
+
+/* ===== ФУТЕР ===== */
+.footer {
+  padding-block: 32px 64px;                    
+  background: #6271BE;                         
+  color: #fff;                                 
+}
+
+.footer_inner {
+  display: grid;                               /* Grid */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); /* колонки сами */
+  gap: 32px;                                   
+}
+
+.footer_col {
+  display: flex;                              
+  flex-direction: column;                     
+  gap: 24px;                                   
+  min-width: 0;                               
+}
+
+.footer_col_right {
+  align-items: flex-end;                    
+}
+
+.footer_col p {
+  margin: 0;                               
+}
+
+.footer_logo {
+  font-size: 24px;                            
+  font-weight: 500;                           
+}
+
+.footer_desc {
+  max-width: 320px;                           
+  font-size: 16px;                             
+  line-height: 1.5;                           
+}
+
+.footer_copy {
+  font-size: 12px;                            
+}
+
+.footer_nav {
+  display: flex;                              
+  flex-wrap: wrap;                            
+  gap: 16px 32px;                              
+}
+
+.footer_nav a {
+  color: #fff;                                
+  font-size: 16px;                            
+  font-weight: 500;                            
+  text-decoration: none;                       
+  transition: opacity 0.2s;                    
+}
+
+.footer_nav a:hover {
+  opacity: 0.8;                                /* наведение */
+}
+
+.footer_nav a:active {
+  opacity: 0.6;                                /* нажатие */
+}
+
+.footer_social {
+  display: flex;                              
+  gap: 16px;                                   
+}
+
+.footer_social a {
+  display: block;                              
+  transition: transform 0.2s;                  /* плавность */
+}
+
+.footer_social a:hover {
+  transform: scale(1.1);                       
+}
+
+.footer_social a:active {
+  transform: scale(0.95);                     
+}
+
+.footer_social img {
+  display: block;                             
+  width: 40px;                                 
+  height: 40px;                                
+}
+.lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
